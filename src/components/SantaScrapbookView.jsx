@@ -348,7 +348,7 @@ export const ERIN_KATE_SANTA_PAGES = [
     handwrittenNote: 'Erin (17) & Kate (14)',
     theme: 'evergreen',
     sticker: null,
-    mainPhoto: assetUrl('erin-kate-santa/erin-kate-2007.webp?v=3'),
+    mainPhoto: assetUrl('erin-kate-santa/erin-kate-2007.webp?v=4'),
     orientation: 'portrait',
     bonusPhotos: [],
   },
