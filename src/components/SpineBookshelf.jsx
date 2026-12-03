@@ -618,18 +618,22 @@ export default function SpineBookshelf({ books = [], onSelectBook, onAddBook, ex
             Photo Albums ({photoAlbums.length})
           </button>
 
-          <span className="text-amber-700/50 select-none">•</span>
+          {cookbooks.length > 0 && (
+            <>
+              <span className="text-amber-700/50 select-none">•</span>
 
-          <button
-            onClick={() => handleTabChange('cookbook')}
-            className={`transition-all duration-200 pb-1 ${
-              activeTab === 'cookbook'
-                ? 'text-amber-100 font-bold border-b-2 border-amber-400 drop-shadow-[0_2px_8px_rgba(251,191,36,0.6)]'
-                : 'text-amber-200/50 hover:text-amber-100 border-b-2 border-transparent'
-            }`}
-          >
-            Cookbooks ({cookbooks.length})
-          </button>
+              <button
+                onClick={() => handleTabChange('cookbook')}
+                className={`transition-all duration-200 pb-1 ${
+                  activeTab === 'cookbook'
+                    ? 'text-amber-100 font-bold border-b-2 border-amber-400 drop-shadow-[0_2px_8px_rgba(251,191,36,0.6)]'
+                    : 'text-amber-200/50 hover:text-amber-100 border-b-2 border-transparent'
+                }`}
+              >
+                Cookbooks ({cookbooks.length})
+              </button>
+            </>
+          )}
         </div>
 
         {/* Dedicated spacer to balance the left Shuffle button and keep the right corner completely clear for the mouse */}
@@ -733,16 +737,17 @@ export default function SpineBookshelf({ books = [], onSelectBook, onAddBook, ex
                 icon: '🎅',
               }
             )}
-            {renderShelfRow(
-              cookbooks,
-              romanNumerals[storyShelves.length + (vintageMagazines.length > 0 ? 2 : 1)] || 'VII',
-              "Erin's Family Recipes & Traditions",
-              {
-                category: 'cookbook',
-                label: 'Add Recipe',
-                icon: '🥧',
-              }
-            )}
+            {cookbooks.length > 0 &&
+              renderShelfRow(
+                cookbooks,
+                romanNumerals[storyShelves.length + (vintageMagazines.length > 0 ? 2 : 1)] || 'VII',
+                "Erin's Family Recipes & Traditions",
+                {
+                  category: 'cookbook',
+                  label: 'Add Recipe',
+                  icon: '🥧',
+                }
+              )}
           </>
         ) : activeTab === 'story' ? (
           <>

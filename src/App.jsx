@@ -1138,7 +1138,11 @@ const INITIAL_BOOKS = [
     notes: 'Illustrated by Stuart Lynch • Make Believe Ideas • Interactive two-way sequins',
     pages: []
   },
-  // Family Cookbooks & Keepsakes
+];
+
+// Temporarily hidden cookbooks (kept here so they can be restored anytime)
+// eslint-disable-next-line no-unused-vars
+const HIDDEN_COOKBOOKS = [
   {
     id: 'cookbook_erin',
     title: "Strom Family Cookbook",
@@ -1241,7 +1245,12 @@ export default function App() {
   const [editIsMouse, setEditIsMouse] = useState(false);
   const [editIsMagazine, setEditIsMagazine] = useState(false);
 
-  const LEGACY_PLACEHOLDERS = new Set(['2','3','4','5','6','7','8','9','10','11','12','13','14','album_2024','album_2023']);
+  const LEGACY_PLACEHOLDERS = new Set([
+    '2','3','4','5','6','7','8','9','10','11','12','13','14','album_2024','album_2023',
+    // Temporarily hidden cookbooks until ready to re-enable
+    'cookbook_erin',
+    'twelve_days_of_christmas_cookbook',
+  ]);
 
   const compareBookTitles = (a, b) => {
     const cleanA = (a?.title || '').replace(/^[^a-zA-Z0-9]+/, '').trim();
@@ -1260,7 +1269,7 @@ export default function App() {
 
     const upgraded = [];
     for (const b of list) {
-      if (!b) continue;
+      if (!b || LEGACY_PLACEHOLDERS.has(String(b.id))) continue;
       const fresh =
         initMap.get(b.id) ||
         initTitleMap.get((b.title || '').trim().toLowerCase());

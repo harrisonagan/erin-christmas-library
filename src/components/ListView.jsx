@@ -37,7 +37,7 @@ export default function ListView({ books = [], onSelectBook, onDeleteBook, activ
             { id: 'mouse', label: `🐭 Mouse Books (${mouseCount})` },
             { id: 'magazine', label: `📜 Vintage Magazines (${magCount})` },
             { id: 'album', label: `Photo Albums (${albumCount})` },
-            { id: 'cookbook', label: `Cookbooks (${cookbookCount})` },
+            ...(cookbookCount > 0 ? [{ id: 'cookbook', label: `Cookbooks (${cookbookCount})` }] : []),
           ].map((tab) => (
             <button
               key={tab.id}
