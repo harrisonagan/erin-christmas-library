@@ -125,6 +125,9 @@ export function saveFirebaseConfig(configObj) {
 export const ALLOWED_EMAILS = [
   'harrisonagan@gmail.com',
   'erinagan90@gmail.com',
+  'griffinsteffy19@gmail.com',
+  'jonathandanielagan@gmail.com',
+  'aimeemarieagan@gmail.com',
 ];
 
 export function isAuthorizedUser(user) {
